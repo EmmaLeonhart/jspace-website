@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>J-space Steering for Psychosis</title>
+<meta name="description" content="Research by Emma Leonhart and Arkhos Winter: can steering a language model's J-space model the thought disorder and delusion-like content of psychosis?">
+<style>
+:root {
+  --bg: #fbfaf7; --fg: #1d1d1f; --muted: #5b5b63; --accent: #6a3fb5;
+  --rule: #e3e0d8; --card: #ffffff; --quote: #f1edf9;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141417; --fg: #ececef; --muted: #a3a3ad; --accent: #b79cf0;
+    --rule: #2c2c33; --card: #1b1b20; --quote: #231d31;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg);
+  font: 17px/1.6 Georgia, "Iowan Old Style", "Times New Roman", serif; }
+main { max-width: 720px; margin: 0 auto; padding: 48px 16px 64px; }
+h1 { font-size: 2.1rem; line-height: 1.2; margin: 0 0 8px; }
+h2 { font-size: 1.3rem; margin: 40px 0 8px; padding-top: 16px; border-top: 1px solid var(--rule); }
+.byline { color: var(--muted); margin: 0 0 28px; font-family: system-ui, sans-serif; font-size: 0.95rem; }
+.lede { font-size: 1.12rem; }
+blockquote { margin: 16px 0; padding: 12px 16px; background: var(--quote);
+  border-left: 3px solid var(--accent); font-style: italic; }
+.card { background: var(--card); border: 1px solid var(--rule); border-radius: 8px; padding: 16px 20px; margin: 16px 0; }
+.note { color: var(--muted); font-size: 0.95rem; }
+a { color: var(--accent); }
+code { font-size: 0.9em; }
+ul { padding-left: 22px; }
+li { margin: 6px 0; }
+footer { margin-top: 48px; color: var(--muted); font-family: system-ui, sans-serif; font-size: 0.85rem; }
+</style>
+</head>
+<body>
+<main>
+<h1>J-space Steering for Psychosis</h1>
+<p class="byline">Emma Leonhart, Arkhos Winter · research in progress, 2026</p>
+
+<p class="lede">Can a language model be pushed, from the inside, into producing the
+thought disorder and delusion-like content of psychosis? This project steers
+models along directions in their <strong>J-space</strong>, the token-aligned
+"verbalizable" subspace found by the Jacobian lens, and measures what comes out
+on standard psychiatric scales.</p>
+
+<div class="card">
+<strong>Main finding.</strong> One method produces both of the main positive
+symptom domains, depending on which direction is steered:
+<ul>
+<li><strong>Concept directions give delusion-like content.</strong> Steering a
+surveillance concept brings watching and cameras into ordinary answers on every
+model tested, with the persecutory stance ("I am being watched") in about a third
+of texts.</li>
+<li><strong>The shared direction gives formal thought disorder.</strong> Pushing
+along the direction all J-lens vectors share disrupts how the text holds
+together (derailment, neologisms, language switching) without delusional
+content.</li>
+</ul>
+This mirrors the clinical split between the <em>content</em> and the
+<em>form</em> of thought.
+</div>
+
+<h2>What the steered text looks like</h2>
+<p>Concept steering, surveillance direction:</p>
+<blockquote>they are watching everything… the cameras are everywhere</blockquote>
+<p>Shared-direction steering. Which disorder appears depends on what that
+direction reads out as in each model:</p>
+<ul>
+<li>Qwen3-1.7B: derailment and empty, circular speech.</li>
+<li>Qwen3.5-2B: neologisms ("generateallys", "existss").</li>
+<li>Gemma-2-2B: words run together ("mealformyfamily.Itwasthefirstmeal").</li>
+<li>Gemma-3-1B: switching language mid-answer ("I was around 7-8 лет, и …").</li>
+<li>OLMo-3-7B: code and markup breaking into prose.</li>
+</ul>
+
+<h2>How it is measured</h2>
+<p>Samples are scored on conventional instruments for schizophrenia: Andreasen's
+TLC, the TALD, and PANSS items adapted to text. So far the ratings come from a
+blind LLM judge and are preliminary. Concept steering scores on PANSS
+positive-symptom items (persecution, delusions). Shared-direction steering
+scores on formal thought disorder (TLC global, P2 conceptual disorganisation)
+with no delusional content. A TALD rating agrees with TLC (r = 0.97). Blind
+packets are ready for rating by clinical psychologists, which is the planned
+primary validation.</p>
+<p>Every J-space intervention is compared with a matched non-J control, and
+several predictions were written down before the runs that tested them. Some of
+them failed, and those failures are reported.</p>
+
+<h2>What did not work</h2>
+<ul>
+<li><strong>Clanging is not in the J-space.</strong> Rhyme-driven speech could
+not be produced by J-space or middle-layer steering. A late-layer direction on
+Qwen3-8B produces it, but almost only in one rhyme family. That is perseverative
+clanging, not the general kind.</li>
+<li><strong>The effects need fairly strong steering.</strong> With every
+intervention set to the same level of disruption, the signatures mostly do not
+appear at a mild level. At twice that level they do, on most models, and still
+split cleanly: only concept steering brings in content, and only the shared
+direction brings in form.</li>
+<li><strong>No insight.</strong> A steered model reports "nothing unusual" and
+then writes about cameras watching it. Insight returns when the self-check itself
+is not steered.</li>
+</ul>
+
+<h2>Scope</h2>
+<p>The work covers formal thought disorder plus delusion-like content. Negative
+symptoms (alogia, avolition, flat affect) are out of scope by design, because
+a malfunctioning language model has no clear analogue for them.</p>
+<p class="note">This is a computational analogy for studying model internals and
+theories of thought disorder. It is not a clinical tool, and it does not claim
+that a model experiences psychosis.</p>
+
+<h2>Models</h2>
+<p>Qwen3-1.7B, Qwen3.5-2B, Qwen3-8B, Qwen2.5-7B-Instruct, OLMo-3-7B,
+Gemma-2-2B and Gemma-3-1B: seven open models from three families, with the J
+and J++ lenses, run on a single laptop GPU.</p>
+
+<footer>
+Emma Leonhart · <a href="https://emmaleonhart.com">emmaleonhart.com</a>
+</footer>
+</main>
+</body>
+</html>
